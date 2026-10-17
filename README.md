@@ -13,14 +13,14 @@ classical-ML analytics layer.
 |-----------|-------|--------|
 | 1 | Scaffold, data schema, quality audit, synthetic demo data | **Done** |
 | 2 | Incident lifecycle API (Express + MongoDB), auth, audit history | **Done** (see note on MongoDB testing) |
-| 3 | Socket.IO real-time updates with authorization | Planned |
+| 3 | Socket.IO real-time updates with authorization | **Done** |
 | 4 | Analytics endpoints and React dashboard | Planned |
 | 5 | Resolution-time model vs. median baseline | Planned |
 | 6 | Tests, deployment, screenshots, real measured results | Planned |
 
 No model has been trained yet, so this README reports **no** model metrics.
 
-**Milestone 2 testing note:** the 41 server tests run against an in-memory store with the same
+**Milestone 2 testing note:** the 64 server tests (API, state machine and Socket.IO) run against an in-memory store with the same
 interface as the MongoDB store. The Mongoose store has *not* been run against a live MongoDB
 in the environment this was built in. Run the same suite against real MongoDB yourself (below).
 
@@ -80,6 +80,8 @@ npm start                      # http://localhost:4000/api/health
 
 The server refuses to start with a missing, short or placeholder `JWT_SECRET`.
 Endpoints, permissions and the status lifecycle are in [docs/api.md](docs/api.md).
+Live-update events, authorization and reconnection behaviour are in [docs/realtime.md](docs/realtime.md).
+The Socket.IO server shares the API's port.
 
 ## Data provenance
 
@@ -98,5 +100,6 @@ must be ingested; see [docs/dataset_provenance.md](docs/dataset_provenance.md).
 
 - Only synthetic data exists in the repo; any figure derived from it is a
   property of the generator, not of real incidents.
-- No model or UI is implemented yet; the API has no real-time updates until Milestone 3.
+- No model or UI is implemented yet; there is no dashboard yet.
 - Incident updates and their audit events are separate writes (no transaction).
+- Real-time delivery is best-effort and single-process (no replay, no Redis adapter); clients re-sync via REST after reconnecting.
