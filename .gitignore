@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data and reports (large/private files stay local)
+data/*
+!data/README.md
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Models (large artifacts)
+models/*.joblib
+models/*.pkl
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
